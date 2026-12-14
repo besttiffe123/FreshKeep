@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f8f4" />
+  <meta name="description" content="FreshKeep helps you track food expiry dates, reduce food waste, and keep your household informed." />
+  <title>FreshKeep — จัดการอาหารในบ้าน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="FreshKeep home">
+        <span class="brand-mark"><span>✦</span></span>
+        <span class="brand-copy"><strong>FreshKeep</strong><small>กินดี ใช้คุ้ม ลดขยะ</small></span>
+      </a>
+
+      <div class="side-label">เมนูหลัก</div>
+      <nav class="primary-nav" aria-label="เมนูหลัก">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>หน้าหลัก</span></button>
+        <button class="nav-item" data-page="inventory"><span class="nav-icon">▤</span><span>คลังอาหาร</span><span class="nav-count" id="sidebarInventoryCount">0</span></button>
+        <button class="nav-item add-nav" data-page="add"><span class="nav-icon">＋</span><span>เพิ่มอาหาร</span></button>
+        <button class="nav-item" data-page="recipes"><span class="nav-icon">♨</span><span>แนะนำเมนู</span></button>
+        <button class="nav-item" data-page="family"><span class="nav-icon">♧</span><span>ครอบครัว</span></button>
+      </nav>
+
+      <div class="side-divider"></div>
+      <div class="side-label">การตั้งค่า</div>
+      <nav class="secondary-nav">
+        <button class="nav-item" data-action="open-reminders"><span class="nav-icon">◷</span><span>การแจ้งเตือน</span></button>
+        <button class="nav-item" data-action="open-help"><span class="nav-icon">?</span><span>วิธีใช้งาน</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">♧</span>
+          <div><strong>ทุกมื้อมีความหมาย</strong><p>ใช้ของที่มีให้คุ้มค่า เริ่มจากวันนี้</p></div>
+        </div>
+        <div class="profile-mini"><span class="avatar avatar-green">ค</span><span><strong>ครอบครัวของฉัน</strong><small>พื้นที่ส่วนตัว</small></span><span class="more-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>FreshKeep</span><i>/</i><strong id="breadcrumbCurrent">หน้าหลัก</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="ค้นหาอาหารในคลัง..." autocomplete="off" /><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" data-action="open-notifications" aria-label="การแจ้งเตือน"><span>♧</span><i id="notificationDot"></i></button>
+          <div class="topbar-user"><span class="avatar avatar-soft">ค</span><div><strong>คุณคิม</strong><small>ผู้ดูแลบ้าน</small></div><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <main id="appContent" class="page-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>© 2026 FreshKeep</span><span>ดูแลอาหารในบ้านให้ง่ายขึ้น <b>♥</b></span></footer>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="modalLayer" aria-hidden="true"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
